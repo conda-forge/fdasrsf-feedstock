@@ -1,5 +1,5 @@
 {% set name = "fdasrsf" %}
-{% set version = "2.7.5" %}
+{% set version = "2.7.6" %}
 
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/fdasrsf-{{ version }}.tar.gz
-  sha256: bd5fa72f89de0fef8c4ae7f6ebaf7be813277f6bacea1c9391556b99e5cbca62
+  sha256: 560353a8e7de9fe2bed13bb94bcd30f0518d010f4ae98e7da2a95beee80f9365
 
 build:
   skip: true  # [py<310]
