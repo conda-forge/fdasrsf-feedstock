@@ -12,7 +12,7 @@ source:
 
 build:
   skip: true  # [py<310]
-  number: 0
+  number: 1
   # --no-build-isolation is the key change: without it pip ignores the host
   # env and downloads setuptools/wheel/cffi/Cython/findblas/numpy from PyPI,
   # so the extensions get compiled against whatever numpy PyPI happens to
@@ -44,7 +44,11 @@ requirements:
     - libblas
     - libcblas
     - liblapack
-    - blas-devel
+    # On Windows blas-devel makes the solver pick netlib 3.9.0 build 0, whose
+    # libblas.dll needs MinGW DLLs in Library/mingw-w64/bin. python >=3.15.2
+    # (build 102) no longer searches there, so numpy fails to import. It adds
+    # nothing here: blas.lib/lapack.lib come from libblas/liblapack.
+    - blas-devel  # [not win]
   run:
     - python
     - numpy >=1.25
